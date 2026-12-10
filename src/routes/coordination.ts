@@ -34,7 +34,9 @@ export function createCoordinationRouter(db: Db): Router {
   });
 
   router.post('/atividades', (request, response) => {
-    const parsed = parseActivityInput(request.body as Record<string, unknown>);
+    const parsed = parseActivityInput(
+      (request.body ?? {}) as Record<string, unknown>,
+    );
 
     if (!parsed.ok) {
       renderActivityForm(response, 400, 'create', null, parsed.values, parsed.errors);
@@ -91,7 +93,9 @@ export function createCoordinationRouter(db: Db): Router {
       return;
     }
 
-    const parsed = parseActivityInput(request.body as Record<string, unknown>);
+    const parsed = parseActivityInput(
+      (request.body ?? {}) as Record<string, unknown>,
+    );
 
     if (!parsed.ok) {
       renderActivityForm(
@@ -130,7 +134,7 @@ export function createCoordinationRouter(db: Db): Router {
       return;
     }
 
-    const raw = (request.body as Record<string, unknown>).presentes;
+    const raw = ((request.body ?? {}) as Record<string, unknown>).presentes;
     const values = Array.isArray(raw) ? raw : raw === undefined ? [] : [raw];
     const registrationIds = values
       .map((value) => Number(value))

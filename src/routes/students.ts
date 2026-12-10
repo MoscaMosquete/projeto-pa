@@ -47,7 +47,9 @@ export function createStudentsRouter(db: Db): Router {
       return;
     }
 
-    const parsed = parseRegistrationInput(request.body as Record<string, unknown>);
+    const parsed = parseRegistrationInput(
+      (request.body ?? {}) as Record<string, unknown>,
+    );
 
     if (!parsed.ok) {
       response.status(400).render('registration-form', {

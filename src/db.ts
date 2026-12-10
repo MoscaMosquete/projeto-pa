@@ -158,18 +158,28 @@ export function registerStudent(
       return { status: 'atividade-inexistente' };
     }
 
+    let student = findStudentByEnrollment(db, enrollment);
+
+    if (student && student.name.toLowerCase() !== name.toLowerCase()) {
+      return { status: 'matricula-conflito' };
+    }
+
+    if (student) {
+      const duplicate = db
+        .prepare('SELECT 1 FROM registrations WHERE student_id = ? AND activity_id = ?')
+        .get(student.id, activityId);
+
+      if (duplicate) {
+        return { status: 'duplicada' };
+      }
+    }
+
     const { total } = db
       .prepare('SELECT COUNT(*) AS total FROM registrations WHERE activity_id = ?')
       .get(activityId) as { total: number };
 
     if (total >= activity.seats) {
       return { status: 'lotada' };
-    }
-
-    let student = findStudentByEnrollment(db, enrollment);
-
-    if (student && student.name.toLowerCase() !== name.toLowerCase()) {
-      return { status: 'matricula-conflito' };
     }
 
     if (!student) {
@@ -179,14 +189,6 @@ export function registerStudent(
 
     if (!student) {
       throw new Error('Não foi possível cadastrar o aluno.');
-    }
-
-    const duplicate = db
-      .prepare('SELECT 1 FROM registrations WHERE student_id = ? AND activity_id = ?')
-      .get(student.id, activityId);
-
-    if (duplicate) {
-      return { status: 'duplicada' };
     }
 
     db.prepare('INSERT INTO registrations (student_id, activity_id) VALUES (?, ?)').run(
