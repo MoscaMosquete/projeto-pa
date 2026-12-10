@@ -1,0 +1,70 @@
+<%- include('partials/head') %>
+
+<div class="page-heading">
+  <h1>Minhas inscrições</h1>
+</div>
+
+<% if (justRegistered) { %>
+  <div class="alert alert-success">Inscrição confirmada!</div>
+<% } %>
+
+<% if (notFound) { %>
+  <div class="alert alert-error">Nenhuma inscrição encontrada para essa matrícula.</div>
+<% } %>
+
+<form class="card search-form" method="get" action="/minhas-inscricoes">
+  <label class="field">
+    <span>Matrícula</span>
+    <input type="text" name="matricula" value="<%= enrollment %>" maxlength="30" placeholder="Digite sua matrícula" required>
+  </label>
+  <button class="button" type="submit">Buscar</button>
+</form>
+
+<% if (student) { %>
+  <div class="page-heading">
+    <div>
+      <h2><%= student.name %></h2>
+      <p class="muted">Matrícula <%= student.enrollment %></p>
+    </div>
+  </div>
+
+  <% if (registrations.length === 0) { %>
+    <div class="empty-state">
+      <p>Nenhuma inscrição encontrada.</p>
+      <a class="button" href="/atividades">Ver atividades</a>
+    </div>
+  <% } else { %>
+    <div class="table-wrap card">
+      <table>
+        <thead>
+          <tr>
+            <th>Atividade</th>
+            <th>Data</th>
+            <th>Carga</th>
+            <th>Presença</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% registrations.forEach((registration) => { %>
+            <tr>
+              <td><%= registration.title %></td>
+              <td><%= formatDateTime(registration.starts_at) %></td>
+              <td><%= formatWorkload(registration.workload_minutes) %></td>
+              <td>
+                <% if (registration.present === 1) { %>
+                  <span class="badge badge-present">Presente</span>
+                <% } else { %>
+                  <span class="badge">Aguardando presença</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+<% } else if (!enrollment) { %>
+  <p class="muted">Informe a matrícula para ver suas inscrições.</p>
+<% } %>
+
+<%- include('partials/footer') %>

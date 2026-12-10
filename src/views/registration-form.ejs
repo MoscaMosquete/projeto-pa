@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+
+<p><a href="/atividades">&larr; Voltar para atividades</a></p>
+
+<div class="page-heading">
+  <h1>Inscrição</h1>
+</div>
+
+<div class="card">
+  <h2><%= activity.title %></h2>
+  <p class="meta"><%= formatDateTime(activity.starts_at) %> · <%= formatWorkload(activity.workload_minutes) %></p>
+  <p class="meta"><%= activity.registered_count %> de <%= activity.seats %> vagas preenchidas</p>
+</div>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<% if (activity.registered_count >= activity.seats) { %>
+  <div class="alert alert-error">Esta atividade está lotada. Volte para a lista e escolha outra.</div>
+  <a class="button" href="/atividades">Ver atividades</a>
+<% } else { %>
+  <form class="card form" method="post" action="/atividades/<%= activity.id %>/inscricao">
+    <label class="field">
+      <span>Nome completo</span>
+      <input type="text" name="name" value="<%= form.name %>" maxlength="120" required>
+    </label>
+    <label class="field">
+      <span>Matrícula</span>
+      <input type="text" name="enrollment" value="<%= form.enrollment %>" maxlength="30" required>
+    </label>
+    <button class="button" type="submit">Confirmar inscrição</button>
+  </form>
+<% } %>
+
+<%- include('partials/footer') %>

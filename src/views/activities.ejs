@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+
+<div class="page-heading">
+  <div>
+    <h1>Atividades</h1>
+    <p class="muted">Escolha uma atividade e informe nome e matrícula para se inscrever.</p>
+  </div>
+</div>
+
+<% if (activities.length === 0) { %>
+  <div class="empty-state">
+    <p>Nenhuma atividade cadastrada ainda.</p>
+    <p class="muted">A coordenação pode cadastrar atividades na área <a href="/coordenacao">Coordenação</a>.</p>
+  </div>
+<% } else { %>
+  <div class="activity-list">
+    <% activities.forEach((activity) => { %>
+      <article class="card activity-card">
+        <div>
+          <h2><%= activity.title %></h2>
+          <p class="meta"><%= formatDateTime(activity.starts_at) %> · <%= formatWorkload(activity.workload_minutes) %></p>
+          <p class="meta"><%= activity.registered_count %> de <%= activity.seats %> vagas preenchidas</p>
+        </div>
+        <div class="activity-actions">
+          <% if (activity.registered_count >= activity.seats) { %>
+            <span class="badge badge-full">Lotada</span>
+          <% } else { %>
+            <a class="button" href="/atividades/<%= activity.id %>/inscricao">Inscrever-se</a>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

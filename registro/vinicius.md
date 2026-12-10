@@ -21,73 +21,31 @@
 
 ---
 
-## Previsão geral (antes de qualquer código)
-
-| Etapa | Previsão de tempo | Delegação prevista (alta / média / baixa) |
-|---|---|---|
-| Esqueleto e banco | | |
-| Inscrição com vagas | | |
-| Presença | | |
-| Certificado em PDF | | |
-| Tela da coordenação | | |
-| Deploy | | |
-
-**Quanto acho que vou entender do código no fim da semana 2 (0 a 100%):** [ ]
-**Quanto do código acho que vou aceitar sem ler:** [ ]
-
----
-
-## Etapa: [nome da etapa]
+## Etapa: Código Inicial
 
 ### ANTES (commit 1)
 
-- **Data e hora:** 
-- **Tempo que espero gastar:** 
-- **O que vou delegar ao agente:** 
-- **O que vou fazer eu mesmo:** 
-- **Onde acho que vai dar problema:** 
-- **Critério de aceitação:** (ex.: "o aluno não consegue se inscrever numa atividade lotada")
-- **Pedido que pretendo fazer ao agente:** 
+- **Tempo que espero gastar:** 10min
+- **O que vou delegar ao agente:** Fazer a estrutura inicial do projeto
+- **O que vou fazer eu mesmo:** O que falhar pela IA
+- **Onde acho que vai dar problema:** A maior parte
+- **Critério de aceitação:** Ter a estrutura pronta
+- **Pedido que pretendo fazer ao agente:** Pedir o planejamento e então que faça a estrutura do projeto
 
 ### DEPOIS (commit 2)
 
-- **Data e hora:** 
-- **Tempo real:** 
-- **Uso do modelo:** (tamanho aproximado da sessão, limites atingidos, erros de modelo indisponível)
-- **O que o agente fez e eu aceitei:** 
-- **O que eu refiz ou pedi para refazer, e por quê:** 
-- **O que nem delegei:** 
-- **Quanto do diff eu li de fato:** (tudo / parte / quase nada)
-- **O que eu não entendi no resultado:** 
-- **Consigo explicar em voz alta o que o código novo faz, sem consultar o agente?** (sim / em parte / não; se não, o quê)
-- **Onde travei e o que precisei aprender:** 
-- **O que me surpreendeu:** 
-- **Previsão x realidade:** (acertei? por que errei?)
-- **Decisões que o agente tomou sem avisar:** (biblioteca, estrutura de banco, etc.; copiar também para `decisoes-agente.md`)
-- **Link da sessão ou resumo guardado em:** `registro/sessoes/[arquivo]`
+- **Tempo real:** 15 min
+- **Uso do modelo:** cerca de 40k tokens(limite de 200k)
+- **O que o agente fez e eu aceitei:** Toda a estrutura inicial do banco de dados e instalação inicial de bibliotecas, conforme instruído e aceito com o planejamento.
+- **O que eu refiz ou pedi para refazer, e por quê:** Surpreendentemente, nada
+- **Quanto do diff eu li de fato:** Parte, como eram arquivos novos, eu olhei por cima
+- **O que eu não entendi no resultado:** Nada 
+- **Consigo explicar em voz alta o que o código novo faz, sem consultar o agente?** Sim, quase tudo, é o básico de express
+- **Onde travei e o que precisei aprender:** Nada.
+- **O que me surpreendeu:** Funcionar sem erros por enquanto.
+- **Previsão x realidade:** Esperava ser menos funcional.
+- **Decisões que o agente tomou sem avisar:** Nada por enquanto.
 
----
-
-## Semana 3: mudança de pedido
-
-### Mudança [número]: [descrição do pedido da coordenação]
-
-**ANTES (commit 1)**
-- **Tempo previsto:** 
-- **Onde acho que mexer no código:** (sem olhar o código ainda)
-- **Vou tentar entender sozinho primeiro?** (sim / não)
-- **O que acho que pode quebrar:** 
-
-**DEPOIS (commit 2)**
-- **Tempo real:** 
-- **Tentei entender sozinho antes de pedir ao agente?** (sim / não; o que descobri)
-- **O que o agente fez:** 
-- **O que quebrou:** 
-- **O agente mexeu no código dele sem estragar outra coisa?** 
-- **O que eu só entendi agora:** 
-- **Previsão x realidade:** 
-
----
 
 ## Lista contínua: coisas que só entendi depois de pronto
 

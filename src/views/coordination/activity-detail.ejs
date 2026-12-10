@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+
+<p><a href="/coordenacao">&larr; Voltar para a coordenação</a></p>
+
+<div class="page-heading">
+  <div>
+    <h1><%= activity.title %></h1>
+    <p class="muted"><%= formatDateTime(activity.starts_at) %> · <%= formatWorkload(activity.workload_minutes) %> · <%= activity.registered_count %> de <%= activity.seats %> vagas</p>
+  </div>
+  <div class="actions">
+    <a class="button button-secondary" href="/coordenacao/atividades/<%= activity.id %>/editar">Editar</a>
+    <form method="post" action="/coordenacao/atividades/<%= activity.id %>/excluir" onsubmit="return confirm('Excluir esta atividade?');">
+      <button class="button button-danger" type="submit">Excluir</button>
+    </form>
+  </div>
+</div>
+
+<% if (notice) { %>
+  <div class="alert alert-success"><%= notice %></div>
+<% } %>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<h2>Inscritos (<%= registrations.length %>)</h2>
+
+<% if (registrations.length === 0) { %>
+  <div class="empty-state">
+    <p>Ninguém inscrito nesta atividade ainda.</p>
+  </div>
+<% } else { %>
+  <form method="post" action="/coordenacao/atividades/<%= activity.id %>/presencas">
+    <div class="table-wrap card">
+      <table>
+        <thead>
+          <tr>
+            <th>Presente</th>
+            <th>Nome</th>
+            <th>Matrícula</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% registrations.forEach((registration) => { %>
+            <tr>
+              <td><input type="checkbox" name="presentes" value="<%= registration.id %>" <%= registration.present === 1 ? 'checked' : '' %>></td>
+              <td><%= registration.student_name %></td>
+              <td><%= registration.enrollment %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <button class="button" type="submit">Salvar presença</button>
+  </form>
+<% } %>
+
+<%- include('../partials/footer') %>

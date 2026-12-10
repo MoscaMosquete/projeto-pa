@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+
+<div class="page-heading">
+  <div>
+    <h1>Coordenação</h1>
+    <p class="muted">Atividades, inscritos e presenças.</p>
+  </div>
+  <a class="button" href="/coordenacao/atividades/nova">Nova atividade</a>
+</div>
+
+<% if (deleted) { %>
+  <div class="alert alert-success">Atividade excluída.</div>
+<% } %>
+
+<% if (activities.length === 0) { %>
+  <div class="empty-state">
+    <p>Nenhuma atividade cadastrada.</p>
+    <a class="button" href="/coordenacao/atividades/nova">Cadastrar a primeira</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap card">
+    <table>
+      <thead>
+        <tr>
+          <th>Atividade</th>
+          <th>Data</th>
+          <th>Inscritos</th>
+          <th>Presentes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% activities.forEach((activity) => { %>
+          <tr>
+            <td><%= activity.title %></td>
+            <td><%= formatDateTime(activity.starts_at) %></td>
+            <td><%= activity.registered_count %> / <%= activity.seats %></td>
+            <td><%= activity.present_count %></td>
+            <td><a href="/coordenacao/atividades/<%= activity.id %>">Gerenciar</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+
+<p><a href="/coordenacao">&larr; Voltar para a coordenação</a></p>
+
+<div class="page-heading">
+  <h1><%= mode === 'create' ? 'Nova atividade' : 'Editar atividade' %></h1>
+</div>
+
+<% if (errors.length > 0) { %>
+  <div class="alert alert-error">
+    <ul>
+      <% errors.forEach((error) => { %>
+        <li><%= error %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form class="card form" method="post" action="<%= action %>">
+  <label class="field">
+    <span>Nome da atividade</span>
+    <input type="text" name="title" value="<%= values.title %>" maxlength="120" required>
+  </label>
+  <label class="field">
+    <span>Data e hora de início</span>
+    <input type="datetime-local" name="starts_at" value="<%= values.starts_at %>" required>
+  </label>
+  <div class="form-row">
+    <label class="field">
+      <span>Carga horária (minutos)</span>
+      <input type="number" name="workload_minutes" value="<%= values.workload_minutes %>" min="1" max="600" required>
+    </label>
+    <label class="field">
+      <span>Vagas</span>
+      <input type="number" name="seats" value="<%= values.seats %>" min="1" max="1000" required>
+    </label>
+  </div>
+  <button class="button" type="submit"><%= mode === 'create' ? 'Cadastrar' : 'Salvar alterações' %></button>
+</form>
+
+<%- include('../partials/footer') %>

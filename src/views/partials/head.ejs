@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> · Semana Acadêmica</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/atividades">Semana Acadêmica</a>
+        <nav class="nav">
+          <a href="/atividades" class="<%= locals.active === 'activities' ? 'active' : '' %>">Atividades</a>
+          <a href="/minhas-inscricoes" class="<%= locals.active === 'my-registrations' ? 'active' : '' %>">Minhas inscrições</a>
+          <a href="/coordenacao" class="<%= locals.active === 'coordination' ? 'active' : '' %>">Coordenação</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
