@@ -8,6 +8,7 @@ import {
   listActivities,
   listRegistrationsByActivity,
   registerStudent,
+  setPresence,
   type Db,
 } from '../src/db';
 import { createTestDatabase } from './helpers';
@@ -227,5 +228,31 @@ describe('presença', () => {
       .send({});
 
     expect(listRegistrationsByActivity(db, activityId)[0]?.present).toBe(0);
+  });
+
+  it('mostra o link do certificado apenas para quem tem presença', async () => {
+    const activityId = seedActivity();
+    registerStudent(db, activityId, 'Aluno Um', '2024001');
+    registerStudent(db, activityId, 'Aluno Dois', '2024002');
+
+    const [first, second] = listRegistrationsByActivity(db, activityId);
+
+    if (!first || !second) {
+      throw new Error('Inscrições de teste não encontradas.');
+    }
+
+    setPresence(db, activityId, [first.id]);
+
+    const response = await request(app)
+      .get(`/coordenacao/atividades/${activityId}`)
+      .set('Authorization', authHeader);
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain(
+      `/certificados/${first.student_id}/certificado.pdf`,
+    );
+    expect(response.text).not.toContain(
+      `/certificados/${second.student_id}/certificado.pdf`,
+    );
   });
 });

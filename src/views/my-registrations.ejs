@@ -21,12 +21,20 @@
 </form>
 
 <% if (student) { %>
+  <% const hasPresence = registrations.some((registration) => registration.present === 1); %>
   <div class="page-heading">
     <div>
       <h2><%= student.name %></h2>
       <p class="muted">Matrícula <%= student.enrollment %></p>
     </div>
+    <% if (hasPresence) { %>
+      <a class="button" href="/certificados/<%= student.id %>/certificado.pdf">Baixar certificado</a>
+    <% } %>
   </div>
+
+  <% if (registrations.length > 0 && !hasPresence) { %>
+    <p class="muted">O certificado aparece aqui depois que a coordenação registrar sua presença.</p>
+  <% } %>
 
   <% if (registrations.length === 0) { %>
     <div class="empty-state">

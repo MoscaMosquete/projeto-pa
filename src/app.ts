@@ -8,6 +8,8 @@ import express, {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDatabase, type Db } from './db';
+import { formatDateTime, formatWorkload } from './format';
+import { createCertificatesRouter } from './routes/certificates';
 import { createCoordinationRouter } from './routes/coordination';
 import { createStudentsRouter } from './routes/students';
 
@@ -32,6 +34,7 @@ export function createApp(db: Db = getDatabase()): Express {
   });
 
   app.use(createStudentsRouter(db));
+  app.use(createCertificatesRouter(db));
   app.use('/coordenacao', coordinationAuth, createCoordinationRouter(db));
 
   app.use((_request, response) => {
@@ -44,6 +47,12 @@ export function createApp(db: Db = getDatabase()): Express {
 
   const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
     console.error(error);
+
+    if (response.headersSent) {
+      response.end();
+      return;
+    }
+
     response.status(500).render('error', {
       title: 'Erro',
       active: '',
@@ -89,28 +98,3 @@ function coordinationAuth(
   response.status(401).type('text/plain').send('Acesso restrito à coordenação.');
 }
 
-function formatDateTime(value: string): string {
-  const [date = '', time = ''] = value.split('T');
-  const [year = '', month = '', day = ''] = date.split('-');
-
-  if (!year || !month || !day) {
-    return value;
-  }
-
-  return `${day}/${month}/${year}${time ? ` ${time}` : ''}`;
-}
-
-function formatWorkload(minutes: number): string {
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-
-  if (hours > 0 && rest > 0) {
-    return `${hours}h${String(rest).padStart(2, '0')}`;
-  }
-
-  if (hours > 0) {
-    return `${hours}h`;
-  }
-
-  return `${rest}min`;
-}

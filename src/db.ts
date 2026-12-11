@@ -44,6 +44,13 @@ export interface StudentRegistration {
   present: number;
 }
 
+export interface AttendedActivity {
+  id: number;
+  title: string;
+  starts_at: string;
+  workload_minutes: number;
+}
+
 export interface ActivityInput {
   title: string;
   starts_at: string;
@@ -141,6 +148,28 @@ export function findStudentByEnrollment(db: Db, enrollment: string): Student | u
   return db.prepare('SELECT * FROM students WHERE enrollment = ?').get(enrollment) as
     | Student
     | undefined;
+}
+
+export function getStudentById(db: Db, studentId: number): Student | undefined {
+  return db.prepare('SELECT * FROM students WHERE id = ?').get(studentId) as
+    | Student
+    | undefined;
+}
+
+export function listAttendedActivities(db: Db, studentId: number): AttendedActivity[] {
+  return db
+    .prepare(
+      `SELECT
+        a.id,
+        a.title,
+        a.starts_at,
+        a.workload_minutes
+      FROM registrations r
+      JOIN activities a ON a.id = r.activity_id
+      WHERE r.student_id = ? AND r.present = 1
+      ORDER BY a.starts_at, a.id`,
+    )
+    .all(studentId) as AttendedActivity[];
 }
 
 export function registerStudent(

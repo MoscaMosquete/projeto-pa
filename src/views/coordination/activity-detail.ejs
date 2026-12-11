@@ -38,6 +38,7 @@
             <th>Presente</th>
             <th>Nome</th>
             <th>Matrícula</th>
+            <th>Certificado</th>
           </tr>
         </thead>
         <tbody>
@@ -46,6 +47,13 @@
               <td><input type="checkbox" name="presentes" value="<%= registration.id %>" <%= registration.present === 1 ? 'checked' : '' %>></td>
               <td><%= registration.student_name %></td>
               <td><%= registration.enrollment %></td>
+              <td>
+                <% if (registration.present === 1) { %>
+                  <a href="/certificados/<%= registration.student_id %>/certificado.pdf">Certificado</a>
+                <% } else { %>
+                  <span class="muted">Sem presença</span>
+                <% } %>
+              </td>
             </tr>
           <% }) %>
         </tbody>
